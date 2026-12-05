@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fireball Mysteries</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:radial-gradient(ellipse at top,#49200c,#090909 65%);
+color:white;
+font-family:Arial,sans-serif;
+text-align:center;
+min-height:100vh;
+padding:24px 15px;
+}
+main{max-width:440px;margin:auto}
+h1{
+color:#ff9c32;
+font-size:32px;
+letter-spacing:3px;
+text-shadow:0 0 20px #ff5500;
+}
+.subtitle{color:#aaa;letter-spacing:2px}
+.vault{
+background:linear-gradient(135deg,#555,#181818);
+border:5px solid #777;
+border-radius:20px;
+padding:24px 18px;
+margin:24px 0;
+box-shadow:0 0 30px #000;
+}
+.lock{font-size:64px;margin:10px}
+.clues{
+background:#111;
+border:1px solid #86501f;
+border-radius:12px;
+padding:15px;
+text-align:left;
+}
+.clues p{font-size:14px;line-height:1.5}
+.clues b{color:#ffac49;font-size:19px}
+#display{
+background:#050505;
+color:#ffad45;
+font-size:42px;
+letter-spacing:15px;
+padding:15px;
+border:2px solid #666;
+border-radius:8px;
+margin:20px 0;
+}
+.keys{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:9px;
+}
+button{
+background:linear-gradient(#393939,#171717);
+color:white;
+border:1px solid #777;
+border-radius:9px;
+padding:16px;
+font-size:23px;
+cursor:pointer;
+}
+button:active{background:#c65b13}
+.unlock{
+background:linear-gradient(#ff9d24,#c54400);
+width:100%;
+margin-top:15px;
+font-size:18px;
+font-weight:bold;
+}
+#message{min-height:45px;font-weight:bold}
+#attempts{color:#aaa;font-size:13px}
+footer{color:#777;font-size:12px;margin:25px}
+</style>
+</head>
+<body>
+<main>
+<h1>🔥 FIREBALL<br>MYSTERIES</h1>
+<p class="subtitle">CHALLENGE 001</p>
+<h2>CRACK THE CODE</h2>
+<p>Five clues. One secret code.</p>
+
+<div class="clues">
+<p><b>682</b> — One digit is correct and in the right place.</p>
+<p><b>614</b> — One digit is correct but in the wrong place.</p>
+<p><b>206</b> — Two digits are correct but in the wrong places.</p>
+<p><b>738</b> — No digit is correct.</p>
+<p><b>780</b> — One digit is correct but in the wrong place.</p>
+</div>
+
+<div class="vault">
+<div class="lock" id="lock">🔒</div>
+<div id="display">---</div>
+<div class="keys">
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+<button onclick="add('4')">4</button>
+<button onclick="add('5')">5</button>
+<button onclick="add('6')">6</button>
+<button onclick="add('7')">7</button>
+<button onclick="add('8')">8</button>
+<button onclick="add('9')">9</button>
+<button onclick="clearCode()">C</button>
+<button onclick="add('0')">0</button>
+<button onclick="back()">⌫</button>
+</div>
+<button class="unlock" onclick="unlock()">
+UNLOCK THE VAULT
+</button>
+<p id="message" aria-live="polite">Enter the secret code.</p>
+<p id="attempts">Attempts: 0</p>
+</div>
+
+<h3>ARE YOU READY FOR THE NEXT MYSTERY?</h3>
+<a style="color:#ff9c32" href="https://www.youtube.com/@Fireballmysteries">
+SUBSCRIBE ON YOUTUBE
+</a>
+<footer>© Fireball Mysteries</footer>
+</main>
+
+<script>
+let code="";
+let attempts=0;
+let solved=false;
+
+function update(){
+document.getElementById("display").textContent=
+code.padEnd(3,"-");
+}
+
+function add(n){
+if(!solved && code.length<3){
+code+=n;
+update();
+}
+}
+
+function clearCode(){
+if(solved)return;
+code="";
+update();
+}
+
+function back(){
+if(solved)return;
+code=code.slice(0,-1);
+update();
+}
+
+function unlock(){
+if(solved)return;
+let msg=document.getElementById("message");
+
+if(code.length!==3){
+msg.style.color="#ffac49";
+msg.textContent="Enter all three digits.";
+return;
+}
+
+attempts++;
+document.getElementById("attempts").textContent=
+"Attempts: "+attempts;
+
+if(code==="042"){
+solved=true;
+document.getElementById("lock").textContent="🔓";
+msg.style.color="#58ff91";
+msg.textContent="ACCESS GRANTED! You cracked the code!";
+document.querySelector(".vault").style.borderColor="#58ff91";
+}else{
+msg.style.color="#ff5555";
+msg.textContent="ACCESS DENIED. Try again!";
+code="";
+update();
+}
+}
+</script>
+</body>
+</html>
